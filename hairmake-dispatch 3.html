@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>any Hair&Make Agency</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@200;300;400&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #FFFFFF;
+    --off-white: #F8F8F7;
+    --light: #EFEFED;
+    --mid: #C8C8C4;
+    --dark: #1A1A18;
+    --accent: #2A2A28;
+    --line-green: #06C755;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 200;
+    color: var(--dark);
+    background: var(--white);
+    line-height: 1.8;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 20px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--light);
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 200;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    color: var(--dark);
+    text-decoration: none;
+  }
+  .nav-cta {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid var(--mid);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-cta:hover { color: var(--dark); border-color: var(--dark); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px 40px 80px;
+    background: var(--white);
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 20px;
+  }
+  .hero-brand {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 200;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    color: var(--dark);
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 200;
+    font-size: 0.7rem;
+    line-height: 1.9;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 56px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    white-space: nowrap;
+  }
+  .hero-rule {
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .hero-line-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    color: var(--dark);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px 0;
+    border-top: 1px solid var(--dark);
+    border-bottom: 1px solid var(--dark);
+    text-decoration: none;
+    width: 100%;
+    transition: opacity 0.2s;
+  }
+  .hero-line-btn:hover { opacity: 0.5; }
+  .hero-line-btn .arrow {
+    margin-left: auto;
+    font-size: 1rem;
+    font-weight: 200;
+  }
+  .line-icon { display: none; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--light);
+    margin: 0 40px;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 80px 40px; }
+  .section-label {
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 40px;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--white); }
+  .about-text {
+    font-size: 0.92rem;
+    line-height: 2.2;
+    color: var(--accent);
+    max-width: 600px;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--off-white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--light);
+    border: 1px solid var(--light);
+  }
+  .service-item {
+    background: var(--off-white);
+    padding: 40px 32px;
+  }
+  .service-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 16px;
+  }
+  .service-name {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 200;
+    color: var(--dark);
+    margin-bottom: 16px;
+    letter-spacing: 0.06em;
+  }
+  .service-desc {
+    font-size: 0.8rem;
+    color: var(--accent);
+    line-height: 2;
+  }
+
+  /* ── FOR ARTISTS ── */
+  .artists { background: var(--white); }
+  .artists-list {
+    list-style: none;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .artists-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    font-size: 0.88rem;
+    color: var(--dark);
+    line-height: 1.8;
+  }
+  .check {
+    flex-shrink: 0;
+    width: 16px;
+    height: 1px;
+    background: var(--accent);
+    margin-top: 12px;
+  }
+
+  /* ── PROCESS ── */
+  .process { background: var(--off-white); }
+  .process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 520px;
+    margin-bottom: 48px;
+  }
+  .process-step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 0 24px;
+    position: relative;
+  }
+  .process-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 23px; top: 48px; bottom: 0;
+    width: 1px;
+    background: var(--light);
+  }
+  .step-dot {
+    width: 48px; height: 48px;
+    border: 1px solid var(--mid);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 200;
+    color: var(--accent);
+    background: var(--white);
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .step-body { padding: 12px 0 36px; }
+  .step-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--dark);
+    letter-spacing: 0.04em;
+  }
+  .process-line-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    color: var(--dark);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px 0;
+    border-top: 1px solid var(--dark);
+    border-bottom: 1px solid var(--dark);
+    text-decoration: none;
+    width: 100%;
+    transition: opacity 0.2s;
+  }
+  .process-line-btn:hover { opacity: 0.5; }
+  .process-line-btn .arrow { margin-left: auto; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 32px 40px;
+    border-top: 1px solid var(--light);
+    font-size: 0.72rem;
+    color: var(--mid);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 600px) {
+    nav { padding: 16px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    section { padding: 60px 20px; }
+    .divider { margin: 0 20px; }
+    footer { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">any Hair&amp;Make Agency</a>
+  <a class="nav-cta" href="#process">LINE登録</a>
+</nav>
+
+<!-- ① FV -->
+<section class="hero">
+  <p class="hero-brand">any<br>Hair&amp;Make Agency</p>
+  <h1 class="hero-title"><span class="hero-rule"></span>メイクアップアーティストが、長く活躍できる場所を。</h1>
+  <a class="hero-line-btn" href="https://line.me/" target="_blank">
+    LINE登録はこちら
+    <span class="arrow">→</span>
+  </a>
+</section>
+
+<div class="divider"></div>
+
+<!-- ② About -->
+<section class="about">
+  <p class="section-label">About</p>
+  <p class="about-text">
+    any Hair&amp;Make Agencyは、広告・TV・舞台・ブライダル・企業案件など、幅広いヘアメイクの現場案件をご紹介しています。<br><br>
+    一人ひとりの経験や目指す働き方に合わせて、新しい現場との出会いや、これからのキャリアにつながる機会を提供し、メイクアップアーティストが長く活躍できる環境づくりを大切にしています。
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ③ Service -->
+<section class="services">
+  <p class="section-label">Service</p>
+  <div class="services-grid">
+    <div class="service-item">
+      <div class="service-tag">01</div>
+      <div class="service-name">Work</div>
+      <div class="service-desc">広告・TV・舞台・ブライダル・企業案件など、幅広いヘアメイクの現場案件をご紹介しています。一人ひとりの経験やスキルに合った案件をご提案しています。</div>
+    </div>
+    <div class="service-item">
+      <div class="service-tag">02</div>
+      <div class="service-name">Salon</div>
+      <div class="service-desc">アイブロウ・アイラッシュを中心とした美容サロンの企画・運営をしています。</div>
+    </div>
+    <div class="service-item">
+      <div class="service-tag">03</div>
+      <div class="service-name">Academy</div>
+      <div class="service-desc">ヘアメイク・アイブロウ・アイラッシュを中心に、技術講習や教育コンテンツの提供を行っています。</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ④ For Artists -->
+<section class="artists">
+  <p class="section-label">For Artists</p>
+  <ul class="artists-list">
+    <li><span class="check"></span>ヘアメイクの現場経験を広げたい方</li>
+    <li><span class="check"></span>広告・CM・TV・ブライダルなど、さまざまな現場に挑戦したい方</li>
+    <li><span class="check"></span>フリーランスとして新たな繋がりや機会を求めている方</li>
+    <li><span class="check"></span>アイブロウ・アイラッシュなど新しい技術に興味がある方</li>
+    <li><span class="check"></span>長く活躍できる働き方やキャリアを考えている方</li>
+  </ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- ⑤ Process -->
+<section class="process" id="process">
+  <p class="section-label">Process</p>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-dot">1</div>
+      <div class="step-body"><div class="step-title">LINE登録</div></div>
+    </div>
+    <div class="process-step">
+      <div class="step-dot">2</div>
+      <div class="step-body"><div class="step-title">フォーム登録</div></div>
+    </div>
+    <div class="process-step">
+      <div class="step-dot">3</div>
+      <div class="step-body"><div class="step-title">面談</div></div>
+    </div>
+    <div class="process-step">
+      <div class="step-dot">4</div>
+      <div class="step-body"><div class="step-title">技術チェック</div></div>
+    </div>
+    <div class="process-step">
+      <div class="step-dot">5</div>
+      <div class="step-body"><div class="step-title">案件ご紹介</div></div>
+    </div>
+  </div>
+  <a class="process-line-btn" href="https://line.me/" target="_blank">
+    LINE登録はこちら
+    <span class="arrow">→</span>
+  </a>
+</section>
+
+<footer>
+  © 2026 any Hair&amp;Make Agency
+</footer>
+
+</body>
+</html>
